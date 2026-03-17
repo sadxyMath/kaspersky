@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Load protection knobs (optional)
+      EXPORT_MAX_PARALLEL: "2"
+      EXPORT_PROCESS_WORKERS: "2"
+      EXPORT_TIMEOUT_S: "0"
+      EXPORT_MAX_LINES: "0"
+      EXPORT_MAX_UNIQUE_LEMMAS: "0"
