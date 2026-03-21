@@ -17,19 +17,11 @@ router = APIRouter(prefix="/public/report", tags=["public-report"])
 
 @router.post("/export")
 async def export_report(file: UploadFile = File(...)) -> FileResponse:
-    """
-    Accepts a text file, computes lemma frequency stats, returns an .xlsx report.
-
-    Concurrency note:
-    Heavy processing is executed in a bounded process pool + global semaphore.
-    When the system is saturated, returns 429 to keep the API responsive.
-    """
-
     suffix = Path(file.filename or "").suffix.lower()
-    if suffix and suffix not in {".txt", ".log", ".csv"}:
+    allowed = {".txt", ".log", ".csv", ".md", ".text", ".dat", ""}
+    if suffix not in allowed:
         raise HTTPException(status_code=415, detail="Unsupported file type")
 
-    # Persist uploaded file to disk without loading into memory.
     with NamedTemporaryFile(prefix="upload_", suffix=".txt", delete=False) as tmp:
         upload_path = Path(tmp.name)
         while True:

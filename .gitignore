@@ -12,8 +12,8 @@ build/
 venv/
 .env/
 
-# Poetry
-poetry.lock
+# Poetry (lock file committed for reproducible Docker builds)
+# poetry.lock
 
 # Test / lint caches
 .pytest_cache/

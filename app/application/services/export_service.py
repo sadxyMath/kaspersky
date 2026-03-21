@@ -15,16 +15,11 @@ class ExportTooLargeError(RuntimeError):
 
 
 def export_report_xlsx(input_path: str, output_path: str) -> None:
-    """
-    CPU/IO heavy routine executed in a process pool.
-    Reads the input text file line-by-line, builds stats, writes xlsx.
-    """
-
     lemmatizer = Lemmatizer()
     stats = DocumentStats()
 
-    max_lines = int(os.getenv("EXPORT_MAX_LINES", "0"))  # 0 = unlimited
-    max_lemmas = int(os.getenv("EXPORT_MAX_UNIQUE_LEMMAS", "0"))  # 0 = unlimited
+    max_lines = int(os.getenv("EXPORT_MAX_LINES", "0"))
+    max_lemmas = int(os.getenv("EXPORT_MAX_UNIQUE_LEMMAS", "0"))
 
     for line in iter_lines(Path(input_path)):
         line_index = stats.add_line()

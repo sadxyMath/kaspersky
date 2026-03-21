@@ -27,7 +27,6 @@ def write_stats_xlsx(stats: DocumentStats, output_path: Path) -> None:
 
 
 def _dense_per_line_string(line_count: int, sparse: dict[int, int]) -> str:
-    # Format required by task: "0,11,32,0,0,3" (dense, includes zeros).
     if line_count <= 0:
         return ""
     parts = ["0"] * line_count

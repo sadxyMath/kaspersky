@@ -19,7 +19,6 @@ def _lemmatize_cached(morph: MorphAnalyzer, word: str) -> Optional[str]:
     w = word.strip().lower()
     if not w:
         return None
-    # pymorphy expects "ё" normalized; keep as-is (dicts support it).
     parses = morph.parse(w)
     if not parses:
         return None

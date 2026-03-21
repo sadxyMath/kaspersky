@@ -5,6 +5,7 @@ description = "FastAPI endpoint that exports lemma frequency statistics to XLSX"
 authors = ["sadxy <you@example.com>"]
 readme = "README.md"
 packages = [{ include = "app" }]
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.13"

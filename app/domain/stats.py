@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 @dataclass(slots=True)
 class LemmaStats:
     total: int = 0
-    # Sparse per-line counts: line_index -> count
     per_line: dict[int, int] = field(default_factory=dict)
 
     def add(self, line_index: int) -> None:
@@ -16,14 +15,6 @@ class LemmaStats:
 
 @dataclass(slots=True)
 class DocumentStats:
-    """
-    In-memory stats accumulator.
-
-    Notes:
-    - Keeps per-lemma sparse counts by line.
-    - Number of lines is tracked to allow dense export ("0,1,0,...").
-    """
-
     line_count: int = 0
     by_lemma: dict[str, LemmaStats] = field(default_factory=dict)
 
